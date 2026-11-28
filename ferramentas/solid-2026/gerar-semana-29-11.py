@@ -147,5 +147,20 @@ sl(f'{D}-b3.dc.html', 'Sáb · 3 Exemplo', 'fio', 'Um exemplo', '03/04',
 sl(f'{D}-b4.dc.html', 'Sáb · 4 CTA', 'n fio', 'Sua vez', '04/04',
    T('Qual é a sua', 'candidata nº 1?', 'font-size: 84px;') + DV + P('Comenta aqui. Se quiser olhar com calma, comenta DIAGNÓSTICO.') + CTA('Salva para fazer hoje'), gap=44)
 
+# ---------- DOMINGO 29/11 20h · Processo antes da ferramenta (extra, formato C) ----------
+D = 's29-dom'
+sl(f'{D}-c1.dc.html', 'Dom · 1 Capa', 'n fio', 'Processo', '01/06',
+   T('Não caia nessa armadilha:', 'automatizar antes de ter processo.', 'margin-bottom: 24px;') + P('Acontece muito. <b>Arrasta.</b>'), 'O erro')
+sl(f'{D}-c2.dc.html', 'Dom · 2 O erro', 'n fio', 'O erro', '02/06',
+   T('Comprar a ferramenta', 'antes de olhar o processo.', 'margin-bottom: 24px;') + X('Assina 3 ferramentas e usa uma', 'Ninguém sabe quem faz o quê', 'O sistema repete a bagunça, só que mais rápido'), 'O custo', gap=20)
+sl(f'{D}-c3.dc.html', 'Dom · 3 O custo', 'n fio', 'O custo', '03/06',
+   T('Automatizar bagunça', 'só acelera a bagunça.', 'margin-bottom: 16px;') + P('Se o pedido chega pelo WhatsApp, vai para o caderno e some no meio do caminho, nenhuma ferramenta resolve.') + P('<b>Ela só faz o erro chegar mais rápido.</b>'), 'A ordem certa')
+sl(f'{D}-c4.dc.html', 'Dom · 4 A ordem certa', 'fio', 'A ordem certa', '04/06',
+   T('Primeiro o processo.', 'Depois a ferramenta.', 'margin-bottom: 8px;') + STEPS(('Desenhe', 'Do pedido à entrega, passo a passo.'), ('Corte', 'O que ninguém usa sai antes de automatizar.'), ('Automatize', 'Só o passo que se repete toda semana.'), ('Meça', 'Um número para saber se melhorou.')), 'O que é processo', gap=24)
+sl(f'{D}-c5.dc.html', 'Dom · 5 Virada', 'fio', 'O que é processo', '05/06',
+   T('Processo é o passo a passo', 'que qualquer um da equipe segue.', 'margin-bottom: 16px;') + P('Se só você sabe fazer, ainda não é processo. É costume.') + P('<b>E costume não se automatiza.</b>'), 'Sua vez')
+sl(f'{D}-c6.dc.html', 'Dom · 6 CTA', 's fio', 'Sua vez', '06/06',
+   T('Qual processo da sua empresa', 'só existe na sua cabeça?', 'font-size: 80px;') + DV + P('Comenta aqui. É por ele que a gente começa.') + CTA('Salva para olhar com a equipe'), gap=44)
+
 print(len(FILES))
 open(os.path.join(OUT, '_lista.txt'), 'w').write('\n'.join(FILES))
