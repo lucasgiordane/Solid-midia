@@ -32,3 +32,24 @@ Qual relatório a sua equipe monta toda semana do mesmo jeito?
 💬 Comenta DIAGNÓSTICO que eu te respondo e a gente olha o seu caso.
 
 #automação #agentesdeia #inteligenciaartificial #produtividade #gestão
+
+---
+
+## Versão meia tela (pedido do Lucas em 29/11): montagem em cima, o Lucas falando embaixo
+
+Prévia: `reels-meia-tela-previa.mp4` (a parte de baixo mostra onde você entra e a fala de cada cena). Gerador: `python3 -I gerar-reels.py <saida> <blobs> <fontes> meia` (`meiapng` para as cenas em PNG).
+Divisão: montagem de y 0 a 1000; linha dourada; você de y 1006 a 1920 (rosto entre y 1100 e 1500, que o fim da tela fica sob a legenda do Instagram).
+
+Roteiro com tempo (44 s; fale no ritmo das cenas):
+| Tempo | Cena em cima | Fala |
+|---|---|---|
+| 0:00–0:04 | gancho LaLiga, 2.111 agentes / 9 mil h | "A LaLiga tirou 9 mil horas de tarefa da equipe com agentes de IA. Olha como isso acontece na prática." |
+| 0:04–0:10 | chat, segunda 8h00 | "Segunda, oito da manhã: alguém pede o relatório da semana, em português, no chat." |
+| 0:10–0:17 | agente trabalhando, 8h00 → 8h04 | "O agente abre a planilha, lê os e-mails dos clubes, puxa a audiência e compara com a semana passada." |
+| 0:17–0:22 | relatório se montando, 8h06 | "Seis minutos depois, o relatório tá montado." |
+| 0:22–0:28 | revisão e envio, 8h12 | "A pessoa revisa, corrige o que precisa e aprova. Oito e doze, enviado." |
+| 0:28–0:33 | antes 2 dias × agora 12 min (EXEMPLO) | "O que levava dois dias vira minutos." |
+| 0:33–0:38 | números reais da LaLiga | "Na LaLiga foram 75 mil tarefas em seis meses, 92% feitas pelos agentes." |
+| 0:38–0:44 | CTA DIAGNÓSTICO | "Qual relatório a sua equipe monta toda semana do mesmo jeito? Comenta DIAGNÓSTICO." |
+
+Como gravar: celular em pé, câmera frontal, do peito para cima, olhando para a lente, luz de frente; um take só de ~45 s (pode errar e repetir a frase, eu corto). Mande o vídeo nesta conversa: eu recorto você para a metade de baixo, sincronizo as cenas com a sua fala e devolvo o Reels final com o seu áudio. Música baixa por cima você põe no app.

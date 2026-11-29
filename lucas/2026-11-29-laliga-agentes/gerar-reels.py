@@ -9,7 +9,9 @@ Dado real só na cena da LaLiga: comunicado oficial, 26/11/2026 (2.111 agentes, 
 import os, sys, base64, glob, subprocess, shutil
 from playwright.sync_api import sync_playwright
 OUT, BLOBS, FONTES = sys.argv[1:4]
-SOPNG = len(sys.argv) > 4 and sys.argv[4] == 'png'
+MODO = sys.argv[4] if len(sys.argv) > 4 else ''
+SOPNG = MODO in ('png', 'meiapng')
+MEIA = MODO.startswith('meia')   # meia tela: montagem em cima (y 0-1000), o Lucas falando embaixo (y 1006-1920)
 os.makedirs(OUT, exist_ok=True)
 FPS = 30
 
@@ -112,6 +114,26 @@ body{background:#101013}
 @keyframes typew{from{max-width:0}to{max-width:100%}}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 """
+CSS_MEIA = """
+.hd,.lg{display:none}
+.sim{top:150px}
+.ct{left:-60px;right:-60px;top:196px;bottom:auto;height:1030px;transform:scale(.74);transform-origin:top center}
+.fonte{bottom:auto;top:966px;font-size:17px;left:60px;right:60px}
+.rl:after{content:'';position:absolute;left:0;right:0;top:1000px;height:6px;background:#DDA94F}
+.eu{position:absolute;left:0;right:0;top:1006px;bottom:0;background:#1E2025;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 90px;text-align:center}
+.eu i{width:190px;height:190px;border-radius:50%;border:4px dashed #5B6070;display:block}
+.eu b{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:24px;letter-spacing:.14em;color:#7C808A}
+.eu p{margin:0;font-size:34px;line-height:1.4;color:#D9DBDF;font-style:italic}
+"""
+# fala de cada cena (roteiro da narração; mesma ordem das cenas)
+FALAS = ['A LaLiga tirou 9 mil horas de tarefa da equipe com agentes de IA. Olha como isso acontece na prática.',
+         'Segunda, oito da manhã: alguém pede o relatório da semana, em português, no chat.',
+         'O agente abre a planilha, lê os e-mails dos clubes, puxa a audiência e compara com a semana passada.',
+         'Seis minutos depois, o relatório tá montado.',
+         'A pessoa revisa, corrige o que precisa e aprova. Oito e doze, enviado.',
+         'O que levava dois dias vira minutos.',
+         'Na LaLiga foram 75 mil tarefas em seis meses, 92% feitas pelos agentes.',
+         'Qual relatório a sua equipe monta toda semana do mesmo jeito? Comenta DIAGNÓSTICO.']
 def A(name, dur, delay, extra=''): return f'style="animation:{name} {dur}s {delay}s both cubic-bezier(.2,.8,.2,1);{extra}"'
 HD = f'<div class="hd"><img src="{AV}" alt=""><div><b>Lucas Giordane</b><span>@lucasgiordane</span></div></div>'
 SIM = '<span class="sim">SIMULAÇÃO</span>'
@@ -167,11 +189,12 @@ with sync_playwright() as pw:
     br = pw.chromium.launch()
     pg = br.new_page(viewport={'width': 1080, 'height': 1920})
     for i, (dur, body) in enumerate(C, 1):
-        pg.set_content(f'<!doctype html><html><head><meta charset="utf-8"><style>{"".join(faces)}{CSS}html,body{{margin:0;width:1080px;height:1920px;overflow:hidden}}</style></head><body>{body}</body></html>')
+        if MEIA: body = body.replace('<span class="lg">SOLID BUSINESS</span>', f'<div class="eu"><i></i><b>VOCÊ AQUI, FALANDO</b><p>"{FALAS[i - 1]}"</p></div>')
+        pg.set_content(f'<!doctype html><html><head><meta charset="utf-8"><style>{"".join(faces)}{CSS}{CSS_MEIA if MEIA else ""}html,body{{margin:0;width:1080px;height:1920px;overflow:hidden}}</style></head><body>{body}</body></html>')
         pg.evaluate('document.fonts.ready')
         if SOPNG:
             pg.evaluate(f'document.getAnimations().forEach(a => {{ a.pause(); a.currentTime = {dur * 1000 - 1}; }})')
-            pg.screenshot(path=os.path.join(OUT, f'reels-cena-{i:02d}.png'))
+            pg.screenshot(path=os.path.join(OUT, (f'reels-meia-cena-{i:02d}.png' if MEIA else f'reels-cena-{i:02d}.png')))
             continue
         for f in range(int(FPS * dur)):
             t = dur * 1000 - 1 if (i == 1 and f == 0) else f * 1000 / FPS   # capa: 1º quadro = cena 1 pronta
@@ -180,6 +203,6 @@ with sync_playwright() as pw:
     br.close()
 if not SOPNG:
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(fr, '%05d.png'),
-                    '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', os.path.join(OUT, 'reels.mp4')], check=True)
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', os.path.join(OUT, 'reels-meia-tela-previa.mp4' if MEIA else 'reels.mp4')], check=True)
 shutil.rmtree(fr)
 print('ok', n / FPS, 's')
