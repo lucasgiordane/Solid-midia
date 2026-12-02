@@ -1,0 +1,36 @@
+{
+  "_nota": "Fala de cada cena, escrita para a voz sintética (números por extenso). 'duracao' em segundos: o narrar.mjs troca pelo tempo real do áudio + 'folga'. Sem áudio, o vídeo usa estes tempos.",
+  "folga": 0.5,
+  "cenas": [
+    {
+      "id": "gancho",
+      "duracao": 6.0,
+      "fala": "A Cielo cortou de cinquenta para doze dias o tempo de lançar uma função nova. E o segredo não foi o agente de IA fazer o trabalho."
+    },
+    {
+      "id": "antes",
+      "duracao": 6.0,
+      "fala": "Antes, mais da metade dos pedidos passava de trinta dias só na preparação. Faltava informação, e o pedido ia e voltava."
+    },
+    {
+      "id": "checklist",
+      "duracao": 10.0,
+      "fala": "Aí eles puseram um agente na porta. Antes de alguém começar, ele confere: qual é o problema, que evidência tem, quais são as regras, como saber se ficou pronto, se tem protótipo e qual métrica vai medir. Faltou alguma coisa? Volta na hora, antes de virar retrabalho."
+    },
+    {
+      "id": "resultado",
+      "duracao": 7.5,
+      "fala": "Resultado: nenhum pedido passou de trinta dias nessa fase. E o tempo médio caiu de cinquenta vírgula cinco para doze vírgula três dias."
+    },
+    {
+      "id": "frase",
+      "duracao": 6.5,
+      "fala": "O vice-presidente da Cielo resumiu assim: o ganho não veio de criar agentes. Veio de redesenhar como uma decisão de produto é preparada."
+    },
+    {
+      "id": "suavez",
+      "duracao": 7.5,
+      "fala": "E no seu negócio? Quantas vezes um orçamento ou uma ordem de serviço volta porque faltou informação? Comenta DIAGNÓSTICO que eu te respondo."
+    }
+  ]
+}
