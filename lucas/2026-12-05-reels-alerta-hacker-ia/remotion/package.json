@@ -1,0 +1,21 @@
+{
+  "name": "reels-alerta-hacker-ia",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "narrar": "node narrar.mjs",
+    "render": "remotion render Reels saida/reels.mp4",
+    "capa": "remotion still Reels saida/capa.png --frame=0"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

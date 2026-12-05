@@ -1,0 +1,36 @@
+{
+  "_nota": "Fala de cada cena, escrita para a voz sintética (números por extenso). 'duracao' em segundos: o narrar.mjs troca pelo tempo real do áudio + 'folga'. Sem áudio, o vídeo usa estes tempos.",
+  "folga": 0.4,
+  "cenas": [
+    {
+      "id": "gancho",
+      "duracao": 5.0,
+      "fala": "Uma ferramenta feita pra proteger empresas virou arma de hacker. E com IA, ela invade quase sozinha."
+    },
+    {
+      "id": "origem",
+      "duracao": 6.5,
+      "fala": "Ela se chama Artex. Foi lançada em julho pra testar a segurança de sistemas, com autorização. Em poucas semanas, criminosos já estavam usando."
+    },
+    {
+      "id": "alerta",
+      "duracao": 8.5,
+      "fala": "No dia trinta de novembro, a agência de cibersegurança dos Estados Unidos avisou: já respondeu a várias invasões feitas com agentes de IA como esse, contra órgãos do governo e serviços essenciais."
+    },
+    {
+      "id": "detalhe",
+      "duracao": 8.0,
+      "fala": "E o detalhe mais assustador: uma análise mostrou que nenhuma das cinco ferramentas desse tipo confere, no código, se quem está usando tem permissão pra atacar."
+    },
+    {
+      "id": "proteger",
+      "duracao": 8.0,
+      "fala": "O básico que as agências recomendam: atualizar rápido, senha com segundo fator, cada pessoa só com o acesso que precisa, e backup fora da rede, testado."
+    },
+    {
+      "id": "suavez",
+      "duracao": 6.5,
+      "fala": "Se um agente desses batesse na porta da sua empresa hoje, ela aguentaria? Comenta DIAGNÓSTICO que eu te respondo."
+    }
+  ]
+}
