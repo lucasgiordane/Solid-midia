@@ -160,5 +160,11 @@ sl(f'{D}-q5.dc.html', 'Sex · 5 Virada', 'n', 'A virada', '05/06',
 sl(f'{D}-q6.dc.html', 'Sex · 6 CTA', 's', 'Sua vez', '06/06',
    T('Quantos orçamentos', 'estão parados aí?', 'font-size: 84px;') + DV + P('Comenta aqui. E hoje mesmo manda o toque do dia 2.') + CTA('Salva para usar na segunda'), gap=44)
 
+# ---------- STORIES ----------
+story('s06-st-dom.dc.html', 'Story dom 06/12 13h', 'n', 'Teste rápido',
+      T('Quantos dos 6 sinais', 'acontecem no seu WhatsApp?') + P('O teste completo está no post de hoje.') + '<div style="height: 380px;"></div>')
+story('s06-st-sex.dc.html', 'Story sex 11/12 9h', 's', 'Post novo no feed',
+      T('Quantos orçamentos', 'estão parados aí?') + P('3 toques e uma lista para acompanhar orçamento sem parecer chato.') + CTA('Veja no feed de hoje'))
+
 print(len(FILES))
 open(os.path.join(OUT, '_lista.txt'), 'w').write('\n'.join(FILES))
