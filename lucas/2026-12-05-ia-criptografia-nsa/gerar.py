@@ -193,16 +193,26 @@ CSS += """
 .col.g i{background:#DDA94F}
 .dlt{align-self:center;margin-bottom:40px;white-space:nowrap;background:#EF4444;color:#F5F5F5;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:30px;border-radius:10px;padding:8px 16px}
 """
+CSS += """
+.dos{position:relative;background:#F4F1EA;border-radius:14px;padding:22px 28px;display:flex;flex-direction:column;gap:14px;border-left:10px solid #DDA94F}
+.rd{display:flex;flex-direction:column;gap:6px}
+.rd small{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:19px;color:#A6752D;letter-spacing:.06em}
+.rd i{display:block;height:34px;background:#101013;border-radius:4px}
+.stp{position:absolute;right:26px;top:50%;transform:translateY(-50%) rotate(-8deg);border:5px solid #EF4444;color:#EF4444;background:#F4F1EA;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:30px;letter-spacing:.08em;padding:8px 16px;border-radius:8px}
+.emp span{font-size:22px;padding:11px 6px}
+"""
 DIC = '<span class="il-l" style="z-index:5">CHECKLIST</span>'
 FRT = '<span class="fonte">Fonte: Reuters · 02/12/2026</span>'
 PAGS = []
-# 1 · capa
-emp = ''.join(f'<span {A("pop", .4, 1.2 + .3 * k)}>{e}</span>' for k, e in enumerate(['OpenAI', 'Anthropic', 'Apple', 'Google', 'Oracle', 'Cloudflare']))
-capa = (f'<div class="wrap" style="padding-top:60px;gap:20px">'
-        f'<div class="news" {A("inL", .6, .3)}><small>REUTERS · 02/12/2026</small><b>NSA e big techs soam o alarme: a IA virou ameaça à criptografia</b><span>A agência mandou acelerar a troca do "cadeado" dos sistemas de segurança nacional.</span></div>'
-        f'<div class="emp">{emp}</div>'
-        f'<p class="cap" {A("inUp", .5, 3.4)}>O governo dos EUA diz que <b>não é ameaça imediata.</b> E ninguém revelou qual cadeado tem a falha.</p></div>')
-PAGS.append((6.0, page('1/6', 'RAIO-X', TB('A NSA e 6 big techs deram o mesmo alerta: <em>a IA achou falhas no cadeado da internet.</em>') + TP('Mapeei onde esse cadeado está no seu dia ↓'), capa + FRT, 'Arraste →')))
+# 1 · capa (gancho refeito em 05/12: curiosidade, pedido do Lucas)
+emp = ''.join(f'<span {A("pop", .4, 3.0 + .2 * k)}>{e}</span>' for k, e in enumerate(['OpenAI', 'Anthropic', 'Apple', 'Google', 'Oracle', 'Cloudflare']))
+red = [('O QUE A IA ACHOU', 300), ('QUEM DESCOBRIU', 240), ('QUAL CADEADO TEM A FALHA', 200)]
+rl = ''.join(f'<div class="rd" {A("inL", .45, .4 + .45 * k)}><small>{t}</small><i style="width:{w}px"></i></div>' for k, (t, w) in enumerate(red))
+capa = (f'<div class="wrap" style="padding-top:56px;gap:18px">'
+        f'<div class="dos">{rl}<span class="stp" {A("pop", .5, 1.9)}>NÃO REVELADO</span></div>'
+        f'<p class="cap" {A("inUp", .5, 2.5)}>O que se sabe: <b>a NSA mandou acelerar a troca.</b> E estas 6 apoiaram:</p>'
+        f'<div class="emp">{emp}</div></div>')
+PAGS.append((6.0, page('1/6', 'RAIO-X', TB('Uma IA descobriu algo tão sério que a NSA mandou correr. <em>E ninguém pode contar o que é.</em>') + TP('Tem a ver com o que protege o seu Pix ↓'), capa + FRT, 'Arraste →')))
 # 2 · linha do tempo
 evs = [('30/11', '', 'Anthropic anuncia uma descoberta', 'Possível impacto na criptografia nova; ela diz que o efeito prático é pequeno.'),
        ('02/12', '', 'NSA: "acelerem a troca"', 'OpenAI, Anthropic, Apple, Google, Oracle e Cloudflare apoiam.'),

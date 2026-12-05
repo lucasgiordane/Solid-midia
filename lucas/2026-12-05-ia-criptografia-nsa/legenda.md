@@ -4,13 +4,15 @@ Horário sugerido: hoje, sáb 05/12, 18h (teste de horários; sábado andou uma 
 
 ---
 
-A NSA e 6 big techs deram o mesmo alerta esta semana: a IA achou falhas no "cadeado" que protege a internet. 🔒
+Uma IA descobriu algo tão sério que a agência de segurança dos EUA mandou correr. E até agora ninguém contou o que é. 🤐
+
+O que se sabe: tem a ver com a criptografia, o "cadeado" que protege o seu Pix, o seu WhatsApp e a sua senha.
 
 Na quarta (02/12), a agência de segurança dos EUA mandou acelerar a troca da criptografia dos sistemas de segurança nacional, depois que empresas de IA avisaram o governo, em particular, sobre descobertas recentes. OpenAI, Anthropic, Apple, Google, Oracle e Cloudflare apoiaram o pedido no mesmo dia.
 
 O próprio governo americano diz que não é uma ameaça imediata. E ninguém revelou ainda qual cadeado tem a falha. Mesmo assim, o mercado não esperou: o bitcoin teve o maior dia de perdas da história na quinta e caiu abaixo de US$ 50 mil na sexta.
 
-Criptografia é o que embaralha o seu Pix, o seu WhatsApp e a sua senha no caminho. Pela primeira vez, quem achou ponto fraco nela foi uma IA.
+Pela primeira vez, quem achou ponto fraco nesse cadeado foi uma IA.
 
 No seu negócio, o recado é trocar o cadeado antes, não correr depois: não adiar atualização, perguntar ao fornecedor do sistema se ele já tem plano para a criptografia pós-quântica e, na próxima troca de equipamento, pedir suporte aos algoritmos novos.
 
