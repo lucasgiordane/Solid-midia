@@ -33,56 +33,115 @@ const PONTOS = (() => {
   }
   return a.join('');
 })();
-const VARRE_INI = 34, VARRE_DUR = 80;
+const VARRE_INI = 30, VARRE_DUR = 108, FIM_VARRE = VARRE_INI + VARRE_DUR;
+const xy = (k: number) => ({ x: 5 + (k % COLS) * SP, y: 5 + Math.floor(k / COLS) * SP });
+const tAlvo = (k: number) => VARRE_INI + (VARRE_DUR * (xy(k).x + 14)) / (W + 28);
+// a "massa de 2,3 cm que passou batido": um ponto fora dos 13, na parte de cima, longe deles
+const EXTRA = (() => {
+  // última fileira, longe dos 13; a etiqueta fica logo abaixo da grade
+  for (const l of [39, 38, 37]) for (let c = 6; c < 44; c++) {
+    if (ALVOS.every((o) => Math.abs(Math.floor(o / COLS) - l) > 3 || Math.abs((o % COLS) - c) > 4)) return l * COLS + c;
+  }
+  return 39 * COLS + 10;
+})();
+const T_EXTRA = FIM_VARRE + 10;
+const VERM = '239,68,68';
+// colchetes de mira (4 cantos) que "fecham" em cima do ponto
+const Mira: React.FC<{ x: number; y: number; p: number; cor: string; lado?: number }> = ({ x, y, p, cor, lado = 13 }) => {
+  const r = lado + (1 - p) * 34, c = 7;
+  const cantos = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+  return (
+    <g opacity={Math.min(1, p * 2)}>
+      {cantos.map(([sx, sy], i) => (
+        <path key={i} d={`M${x + sx * r},${y + sy * (r - c)}V${y + sy * r}H${x + sx * (r - c)}`} fill="none" stroke={cor} strokeWidth={3} />
+      ))}
+    </g>
+  );
+};
 export const P1: React.FC = () => {
   const f = useQuadro(true);
-  // pullback: começa colado num ponto e a câmera se afasta
+  // pullback: começa colado nos pontos e a câmera se afasta
   const foco = ALVOS[6];
-  const fx = GX + 5 + (foco % COLS) * SP, fy = GY + 5 + Math.floor(foco / COLS) * SP;
-  const pb = ease(f, 0, 34, Easing.inOut(Easing.cubic));
-  const esc = lerp(pb, 3.2, 1);
-  const vPb = Math.abs(ease(f, 0, 34, Easing.inOut(Easing.cubic)) - ease(f - 1, 0, 34, Easing.inOut(Easing.cubic)));
-  const xScan = interpolate(f, [VARRE_INI, VARRE_INI + VARRE_DUR], [-14, W + 14], cl);
-  const scanOn = f >= VARRE_INI && f <= VARRE_INI + VARRE_DUR + 6;
-  const n13 = ALVOS.filter((k) => 5 + (k % COLS) * SP <= xScan).length;
+  const fx = GX + xy(foco).x, fy = GY + xy(foco).y;
+  const pbE = (q: number) => ease(q, 0, 30, Easing.inOut(Easing.cubic));
+  const esc = lerp(pbE(f), 3.2, 1);
+  const vPb = Math.abs(pbE(f) - pbE(f - 1));
+  const xScan = interpolate(f, [VARRE_INI, FIM_VARRE], [-14, W + 14], cl);
+  const scanOn = f >= VARRE_INI && f <= FIM_VARRE + 4;
+  const achados = ALVOS.filter((k) => f >= tAlvo(k)).length;
+  const ultimo = Math.max(-99, ...ALVOS.map(tAlvo).filter((t) => t <= f));
+  // tremida curta da "câmera" a cada achado
+  const tr = Math.max(0, 1 - (f - ultimo) / 6) * 3.2;
+  const sx = Math.sin(f * 2.7) * tr, sy = Math.cos(f * 3.1) * tr;
+  const pct = Math.round(interpolate(f, [VARRE_INI, FIM_VARRE], [0, 100], cl));
+  const completo = f >= FIM_VARRE;
+  const pisca = Math.floor(f / 8) % 2 === 0;
+  const ex = xy(EXTRA);
+  const pEx = mola(f, T_EXTRA, { damping: 11, stiffness: 170, mass: 0.8 });
+  const bump = 1 + 0.25 * Math.max(0, 1 - (f - ultimo) / 8);
   return (
     <Pagina pg="1/6" tag="CURIOSIDADE" f={f} rodape={ARR}
       titulo={<>Uma IA revisou quase 4 mil tomografias e achou <Em>todos os 13 cânceres de rim.</Em></>}
       frase="E ainda uma massa de 2,3 cm que tinha passado batido ↓">
-      {/* paralaxe: bokeh dourado ao fundo, anda mais devagar que a grade */}
+      {/* paralaxe: bokeh ao fundo, anda mais devagar que a grade */}
       {[[120, 90, 90], [760, 140, 120], [430, 520, 140], [860, 520, 80]].map(([x, y, r], k) => (
-        <div key={k} style={{ position: 'absolute', left: x - r + Math.sin((f + k * 30) / 40) * 12, top: y - r - f * 0.08, width: 2 * r, height: 2 * r, borderRadius: '50%', background: 'radial-gradient(circle, rgba(221,169,79,.14), rgba(221,169,79,0) 70%)' }} />
+        <div key={k} style={{ position: 'absolute', left: x - r + Math.sin((f + k * 30) / 40) * 12, top: y - r - f * 0.08, width: 2 * r, height: 2 * r, borderRadius: '50%', background: 'radial-gradient(circle, rgba(221,169,79,.12), rgba(221,169,79,0) 70%)' }} />
       ))}
-      <div style={{ position: 'absolute', left: 0, top: 0, width: 920, height: 660, transformOrigin: `${fx}px ${fy}px`, transform: `scale(${esc})`, filter: vPb > 0.004 ? `blur(${Math.min(2.5, vPb * 60).toFixed(1)}px)` : undefined }}>
-        <svg style={{ position: 'absolute', left: GX, top: GY }} width={W} height={10 + (ROWS - 1) * SP}>
-          <path d={PONTOS} stroke={C.ponto} strokeWidth={4.6} strokeLinecap="round" />
-          {ALVOS.map((k) => {
-            const x = 5 + (k % COLS) * SP, y = 5 + Math.floor(k / COLS) * SP;
-            const t = VARRE_INI + (VARRE_DUR * (x + 14)) / (W + 28);
-            const p = mola(f, t, { damping: 10, stiffness: 180, mass: 0.8 });
-            const anel = ease(f, t, 22);
-            return (
-              <g key={k}>
-                <circle cx={x} cy={y} r={2.3} fill={C.ponto} opacity={1 - p} />
-                <circle cx={x} cy={y} r={8 + anel * 22} fill="none" stroke={C.ouro} strokeWidth={3} opacity={f < t ? 0 : (1 - anel) * 0.9} />
-                <circle cx={x} cy={y} r={Math.max(0, 8 * p)} fill={C.ouro} style={{ filter: p > 0.1 ? 'drop-shadow(0 0 6px rgba(221,169,79,.9))' : undefined }} />
+      <div style={{ position: 'absolute', left: 0, top: 0, width: 920, height: 660, transformOrigin: `${fx}px ${fy}px`, transform: `translate(${sx}px,${sy}px) scale(${esc})`, filter: vPb > 0.004 ? `blur(${Math.min(2.5, vPb * 60).toFixed(1)}px)` : undefined }}>
+        {/* área já varrida fica levemente iluminada */}
+        <div style={{ position: 'absolute', left: GX - 6, top: GY - 8, width: Math.max(0, xScan + 6), height: 10 + (ROWS - 1) * SP + 16, background: completo ? 'transparent' : 'rgba(221,169,79,.05)' }} />
+        <svg style={{ position: 'absolute', left: GX - 40, top: GY - 40, overflow: 'visible' }} width={W + 80} height={10 + (ROWS - 1) * SP + 80}>
+          <g transform="translate(40,40)">
+            <path d={PONTOS} stroke={C.ponto} strokeWidth={4.6} strokeLinecap="round" />
+            {ALVOS.map((k, n) => {
+              const { x, y } = xy(k);
+              const t = tAlvo(k);
+              const p = mola(f, t, { damping: 10, stiffness: 190, mass: 0.7 });
+              const anel = ease(f, t, 20);
+                            return (
+                <g key={k}>
+                  <circle cx={x} cy={y} r={2.3} fill={C.ponto} opacity={1 - p} />
+                  <circle cx={x} cy={y} r={7 + anel * 26} fill="none" stroke={`rgb(${VERM})`} strokeWidth={3} opacity={f < t ? 0 : (1 - anel) * 0.95} />
+                  <circle cx={x} cy={y} r={Math.max(0, 6.5 * p)} fill={C.vermelho} style={{ filter: p > 0.1 ? `drop-shadow(0 0 7px rgba(${VERM},.95))` : undefined }} />
+                  {f >= t && <Mira x={x} y={y} p={p} cor={C.vermelho} />}
+                </g>
+              );
+            })}
+            {/* o achado extra: massa de 2,3 cm (dourado, para não confundir com os 13) */}
+            {f >= T_EXTRA && (
+              <g>
+                <circle cx={ex.x} cy={ex.y} r={7 + ease(f, T_EXTRA, 24) * 30} fill="none" stroke={C.ouro} strokeWidth={3} opacity={(1 - ease(f, T_EXTRA, 24)) * 0.95} />
+                <circle cx={ex.x} cy={ex.y} r={6.5 * pEx} fill={C.ouro} style={{ filter: `drop-shadow(0 0 8px rgba(221,169,79,.95))` }} />
+                <Mira x={ex.x} y={ex.y} p={pEx} cor={C.ouro} lado={16} />
               </g>
-            );
-          })}
+            )}
+          </g>
         </svg>
+        {f >= T_EXTRA && (
+          <div style={{ position: 'absolute', left: GX + ex.x - 16, top: GY + 10 + (ROWS - 1) * SP + 6, background: C.ouro, color: C.preto, borderRadius: 6, padding: '5px 10px', fontFamily: F.mono, fontWeight: 600, fontSize: 16, whiteSpace: 'nowrap', ...entra(f, T_EXTRA + 6, 'esq', 30) }}>↑ +1 massa de 2,3 cm que tinha passado batido</div>
+        )}
         {scanOn && (
-          <div style={{ position: 'absolute', left: GX + xScan - 120, top: GY - 10, width: 126, height: 10 + (ROWS - 1) * SP + 20, background: 'linear-gradient(90deg, rgba(221,169,79,0), rgba(221,169,79,.22))' }}>
-            <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 6, borderRadius: 3, background: C.ouro, boxShadow: brilho(f, 1.3) }} />
+          <div style={{ position: 'absolute', left: GX + xScan - 140, top: GY - 12, width: 146, height: 10 + (ROWS - 1) * SP + 24, background: 'linear-gradient(90deg, rgba(221,169,79,0), rgba(221,169,79,.25))' }}>
+            <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 5, borderRadius: 3, background: C.ouro, boxShadow: brilho(f, 1.3) }} />
+            {achados > 0 && f - ultimo < 22 && (
+              <span style={{ position: 'absolute', right: 10, bottom: -36, background: C.vermelho, color: '#F5F5F5', borderRadius: 5, padding: '3px 9px', fontFamily: F.mono, fontWeight: 600, fontSize: 16, whiteSpace: 'nowrap', transform: `scale(${bump})`, transformOrigin: 'right center' }}>ACHADO #{String(achados).padStart(2, '0')}</span>
+            )}
           </div>
         )}
       </div>
-      <div style={{ position: 'absolute', left: 44, right: 44, top: 422, display: 'flex', justifyContent: 'space-between', fontFamily: F.mono, fontSize: 19, color: C.apagado, opacity: ease(f, 30, 12) }}>
-        <span>cada ponto = 1 pessoa · quase 4.000</span>
-        <span><b style={{ color: C.ouro }}>●</b> câncer de rim confirmado <b style={{ color: C.ouro }}>{n13}</b></span>
+      {/* HUD */}
+      <div style={{ position: 'absolute', left: 26, top: 16, display: 'flex', alignItems: 'center', gap: 10, fontFamily: F.mono, fontWeight: 600, fontSize: 17, letterSpacing: '.08em', color: completo ? C.ouro : '#F5F5F5', opacity: ease(f, 8, 8) }}>
+        <i style={{ width: 12, height: 12, borderRadius: '50%', display: 'block', background: completo ? C.ouro : C.vermelho, opacity: completo || pisca ? 1 : 0.25, boxShadow: completo ? undefined : `0 0 10px rgba(${VERM},.9)` }} />
+        {completo ? 'VARREDURA COMPLETA' : `ANALISANDO EXAMES · ${String(pct).padStart(3, ' ')}%`}
       </div>
-      <div style={{ position: 'absolute', left: 44, right: 44, top: 470, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28 }}>
-        <b style={{ fontFamily: F.mono, fontWeight: 600, fontSize: 124, color: C.ouro, lineHeight: 1, textShadow: brilho(f, 0.45), ...entra(f, 116, 'zoom') }}>{conta(f, 116, 13, 18)}/13</b>
-        <Palavras f={f} ini={126} passo={2} texto="a IA achou todos, em exames feitos para olhar o pulmão" destaque={['todos']} style={{ fontSize: 27, lineHeight: 1.3, maxWidth: 420 }} />
+      <div style={{ position: 'absolute', left: 44, right: 44, top: 438, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: F.mono, fontSize: 19, color: C.apagado, opacity: ease(f, 26, 10) }}>
+        <span style={{ opacity: completo ? ease(f, T_EXTRA + 30, 10) : 0 }}>cada ponto = 1 pessoa · quase 4.000</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><b style={{ color: C.vermelho }}>●</b> câncer confirmado
+          <b style={{ display: 'inline-block', minWidth: 74, textAlign: 'center', color: '#F5F5F5', background: C.vermelho, borderRadius: 6, padding: '2px 8px', transform: `scale(${bump})` }}>{String(achados).padStart(2, '0')}/13</b></span>
+      </div>
+      <div style={{ position: 'absolute', left: 44, right: 44, top: 484, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28 }}>
+        <b style={{ fontFamily: F.mono, fontWeight: 600, fontSize: 116, color: C.ouro, lineHeight: 1, textShadow: brilho(f, 0.45), ...entra(f, FIM_VARRE + 28, 'zoom') }}>{conta(f, FIM_VARRE + 28, 13, 16)}/13</b>
+        <Palavras f={f} ini={FIM_VARRE + 36} passo={2} texto="a IA achou todos, em exames feitos para olhar o pulmão" destaque={['todos']} style={{ fontSize: 27, lineHeight: 1.3, maxWidth: 420 }} />
       </div>
       <Selo t="ILUSTRAÇÃO" />
       <Fonte t={FONTE} />
@@ -257,6 +316,6 @@ export const P6: React.FC = () => (
 );
 
 export const PAGINAS = [
-  { id: 'p1', c: P1, s: 6.5 }, { id: 'p2', c: P2, s: 6 }, { id: 'p3', c: P3, s: 6.5 },
+  { id: 'p1', c: P1, s: 8 }, { id: 'p2', c: P2, s: 6 }, { id: 'p3', c: P3, s: 6.5 },
   { id: 'p4', c: P4, s: 6.5 }, { id: 'p5', c: P5, s: 6.5 }, { id: 'p6', c: P6, s: 7 },
 ];
