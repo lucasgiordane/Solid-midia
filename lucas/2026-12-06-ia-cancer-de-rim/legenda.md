@@ -1,5 +1,7 @@
 # Legenda · @lucasgiordane · dom 06/12/2026 · Curiosidade "A IA que achou os 13 cânceres de rim"
 
+Feito no Remotion (kit `ferramentas/carrossel-remotion/`, post `src/posts/c20261206.tsx`), sem som.
+
 Horário sugerido: hoje, dom 06/12, 20h (a faixa do teste, 8h, já tinha passado quando a peça ficou pronta; 20h é o pico de domingo segundo o Metricool; medir à parte, fora da faixa). Quem publica é o Lucas.
 
 ---
