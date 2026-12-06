@@ -18,7 +18,29 @@ O layout continua o do post-card aprovado (1080×1350, cabeçalho com foto, text
 | `Grao`, `Vinheta` | grão de filme e vinheta na caixa (automáticos) |
 | pullback, paralaxe, track matte | exemplos em `src/posts/c20261206.tsx` (capa com câmera se afastando e bokeh em camadas; "olho da IA" revelando o exame) |
 
+| `Mira` | colchetes de 4 cantos que se fecham em cima de um alvo (vermelho = achado/risco, dourado = destaque) |
+
 Glitch: guardar para tema de golpe/hacker/risco; não usar em saúde ou tema sério de outro tipo.
+
+## Catálogo de efeitos: quando usar
+Usar o que fizer sentido para a história de cada página, não todos (pedido do Lucas em 06/12). Base de toda página: entradas com mola + motion blur, grão e vinheta.
+
+| Efeito | Serve para | Exemplo |
+|---|---|---|
+| Easing com mola + motion blur | qualquer entrada de bloco, cartão, número | todas as páginas de 06/12 |
+| Pullback (câmera se afasta) | abrir mostrando o detalhe e revelar a escala ("1 entre 4.000") | capa 06/12 |
+| Paralaxe | dar profundidade ao fundo (bokeh, camadas andando em velocidades diferentes) | capa 06/12 |
+| Varredura/busca | algo sendo analisado, procurado, lido: linha com glow, área varrida iluminada, HUD "ANALISANDO · %", contador que pula, etiqueta "ACHADO #NN", tremida curta a cada achado, "VARREDURA COMPLETA" no fim | capa 06/12 |
+| Sinais vermelhos (`Mira`, anel que expande, ponto que brilha) | identificar alvo, risco, falha, achado; dourado para o destaque positivo | capa 06/12 (13 em vermelho, a massa de 2,3 cm em dourado) |
+| Match cut | ligar uma página à próxima (o ponto dourado vira o 1º elemento) | páginas 2, 3 e 4 de 06/12 |
+| Track matte / lente | "antes × depois", o que a IA vê e o olho não vê | página 3 de 06/12 |
+| Mask reveal / wipe (`revela`) | cartões, citações, legendas de fonte | páginas 2, 4 e 5 |
+| Split text (`Palavras`) | frase de impacto dentro da caixa | capa e página 2 |
+| Número que conta (`conta`) | todo número grande | 13/13, 9 em 10, −44% |
+| Glow (`brilho`) | 1 elemento por página, o principal | linha da varredura, 13/13, DIAGNÓSTICO |
+| Glitch | só golpe, hacker, risco digital | Reels Alerta IA 05/12 |
+
+Regras: o texto de cima fica parado; nada aparece antes da hora (conferir quadros no meio); nunca tom sobre tom; dado real com fonte e ilustração com selo; o vermelho é para achado/risco, não para decorar.
 
 ## Novo carrossel
 1. Copie `src/posts/c20261206.tsx` para `src/posts/cAAAAMMDD.tsx`, troque o conteúdo e exporte `PAGINAS` (id, componente, segundos).

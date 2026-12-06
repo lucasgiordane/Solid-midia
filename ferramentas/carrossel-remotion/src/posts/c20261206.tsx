@@ -3,7 +3,7 @@
 // (press release via EurekAlert e News-Medical); Yorkshire Kidney Screening Trial.
 import React from 'react';
 import { Easing, interpolate } from 'remotion';
-import { C, F, Em, Fonte, MatchCut, Pagina, PaginaCTA, Palavras, Selo, brilho, conta, ease, entra, lerp, mola, revela, useQuadro } from '../kit';
+import { C, F, Em, Fonte, MatchCut, Mira, Pagina, PaginaCTA, Palavras, Selo, brilho, conta, ease, entra, lerp, mola, revela, useQuadro } from '../kit';
 
 const FONTE = 'Fonte: Universidade de Cambridge · Nature Health · 04/12/2026';
 const ARR = 'Arraste →';
@@ -46,18 +46,6 @@ const EXTRA = (() => {
 })();
 const T_EXTRA = FIM_VARRE + 10;
 const VERM = '239,68,68';
-// colchetes de mira (4 cantos) que "fecham" em cima do ponto
-const Mira: React.FC<{ x: number; y: number; p: number; cor: string; lado?: number }> = ({ x, y, p, cor, lado = 13 }) => {
-  const r = lado + (1 - p) * 34, c = 7;
-  const cantos = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
-  return (
-    <g opacity={Math.min(1, p * 2)}>
-      {cantos.map(([sx, sy], i) => (
-        <path key={i} d={`M${x + sx * r},${y + sy * (r - c)}V${y + sy * r}H${x + sx * (r - c)}`} fill="none" stroke={cor} strokeWidth={3} />
-      ))}
-    </g>
-  );
-};
 export const P1: React.FC = () => {
   const f = useQuadro(true);
   // pullback: começa colado nos pontos e a câmera se afasta

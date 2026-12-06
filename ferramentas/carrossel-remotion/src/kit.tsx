@@ -89,6 +89,19 @@ export const MatchCut: React.FC<{ f: number; para: { x: number; y: number; r: nu
   return <div style={{ position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', background: C.ouro, boxShadow: brilho(f, 1.2), zIndex: 15, opacity: 1 - ease(f, dur - 4, 4) }} />;
 };
 
+// colchetes de mira (4 cantos) que "fecham" em cima do ponto
+export const Mira: React.FC<{ x: number; y: number; p: number; cor: string; lado?: number }> = ({ x, y, p, cor, lado = 13 }) => {
+  const r = lado + (1 - p) * 34, c = 7;
+  const cantos = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+  return (
+    <g opacity={Math.min(1, p * 2)}>
+      {cantos.map(([sx, sy], i) => (
+        <path key={i} d={`M${x + sx * r},${y + sy * (r - c)}V${y + sy * r}H${x + sx * (r - c)}`} fill="none" stroke={cor} strokeWidth={3} />
+      ))}
+    </g>
+  );
+};
+
 export const Selo: React.FC<{ t: string; claro?: boolean }> = ({ t, claro }) => (
   <span style={{ position: 'absolute', right: 20, top: 18, zIndex: 25, fontFamily: F.mono, fontSize: 16, letterSpacing: '.12em', color: C.preto, background: claro ? C.marfim : C.ouro, borderRadius: 4, padding: '4px 10px' }}>{t}</span>
 );
