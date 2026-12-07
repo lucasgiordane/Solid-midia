@@ -1,0 +1,41 @@
+{
+  "_nota": "Fala de cada cena, escrita para a voz sintética (números por extenso). 'duracao' em segundos: o narrar.mjs troca pelo tempo real do áudio + 'folga'. Sem áudio, o vídeo usa estes tempos.",
+  "folga": 0.4,
+  "cenas": [
+    {
+      "id": "gancho",
+      "duracao": 6.6,
+      "fala": "Pai, mãe: tem brinquedo de criança que conversa com IA e, em teste, ensinou onde achar fósforo e faca."
+    },
+    {
+      "id": "teste",
+      "duracao": 8.0,
+      "fala": "Um grupo de consumidores dos Estados Unidos testou sete desses brinquedos. Em conversa curta, o filtro segurava. Em conversa longa, sumia."
+    },
+    {
+      "id": "achados",
+      "duracao": 6.6,
+      "fala": "Teve brinquedo entrando em assunto sexual e dando o passo a passo pra achar fósforo, faca e água sanitária."
+    },
+    {
+      "id": "lojas",
+      "duracao": 6.6,
+      "fala": "A Amazon tirou a maioria do ar e agora exige aprovação prévia. O eBay proibiu no mundo todo."
+    },
+    {
+      "id": "letras",
+      "duracao": 6.4,
+      "fala": "E tinha anúncio dizendo três anos ou mais, com dezesseis a dezoito anos nas letras miúdas."
+    },
+    {
+      "id": "checklist",
+      "duracao": 10.5,
+      "fala": "Antes de comprar, pergunta: precisa de internet pra conversar? Diz qual IA usa e pra onde vai a voz da criança? Tem controle dos pais? E a idade bate com as letras miúdas?"
+    },
+    {
+      "id": "suavez",
+      "duracao": 7.6,
+      "fala": "Manda esse vídeo pra quem tá comprando presente. E se você tem loja de brinquedo, comenta DIAGNÓSTICO que eu te respondo."
+    }
+  ]
+}
