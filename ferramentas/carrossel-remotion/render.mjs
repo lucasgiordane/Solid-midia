@@ -12,13 +12,15 @@ fs.mkdirSync(saida, { recursive: true });
 // Na nuvem do Claude: Chromium já instalado (a Remotion não consegue baixar o dela). No Mac: deixe vazio.
 const local = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const browserExecutable = process.env.BROWSER || (fs.existsSync(local) ? local : undefined);
+// WebGL (páginas em 3D com @remotion/three): 'angle' no Mac; na nuvem sem GPU, GL=swangle (padrão aqui).
+const chromiumOptions = { gl: process.env.GL || (fs.existsSync(local) ? 'swangle' : 'angle') };
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public') });
-const comps = (await getCompositions(serveUrl, { browserExecutable })).filter((c) => c.id.startsWith(post + '-'));
+const comps = (await getCompositions(serveUrl, { browserExecutable, chromiumOptions })).filter((c) => c.id.startsWith(post + '-'));
 for (const [i, comp] of comps.entries()) {
   const n = i + 1;
   if (sel && !sel.includes(n)) continue;
   const nome = path.join(saida, `slide-${String(n).padStart(2, '0')}`);
-  await renderStill({ composition: comp, serveUrl, output: nome + '.png', frame: comp.durationInFrames - 1, browserExecutable });
-  if (!soPng) await renderMedia({ composition: comp, serveUrl, codec: 'h264', crf: 18, muted: true, outputLocation: nome + '.mp4', browserExecutable });
+  await renderStill({ composition: comp, serveUrl, output: nome + '.png', frame: comp.durationInFrames - 1, browserExecutable, chromiumOptions });
+  if (!soPng) await renderMedia({ composition: comp, serveUrl, codec: 'h264', crf: 18, muted: true, outputLocation: nome + '.mp4', browserExecutable, chromiumOptions });
   console.log('ok', nome);
 }

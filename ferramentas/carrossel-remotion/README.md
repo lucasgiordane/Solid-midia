@@ -40,6 +40,17 @@ Usar o que fizer sentido para a história de cada página, não todos (pedido do
 | Glow (`brilho`) | 1 elemento por página, o principal | linha da varredura, 13/13, DIAGNÓSTICO |
 | Glitch | só golpe, hacker, risco digital | Reels Alerta IA 05/12 |
 
+## Estilo Explainer 3D (`src/tres.tsx`, pedido do Lucas em 07/12/2026)
+Cenas em 3D de verdade (three.js via `@remotion/three`) dentro da caixa 920×660: objetos de formas simples e arredondadas, luz de estúdio suave, sombra, câmera que se move. Texto e marcações (mira, carimbo, cartões) ficam em HTML por cima.
+| Peça | O que faz |
+|---|---|
+| `Cena` | palco 3D (luz, sombra, neblina, chão); recebe a câmera `{ pos, alvo, fov }` por quadro (pullback = interpolar a câmera) |
+| `projeta(cam, [x,y,z])` | converte um ponto 3D em pixel da caixa, para pôr mira/carimbo/etiqueta HTML em cima do objeto |
+| `Brinquedo` (urso, robô, coelho, panda), `Prateleira`, `Anel` | objetos prontos; `Anel` vermelho = alerta |
+| `useTextura` | rótulo desenhado em canvas para colar numa face (ex.: caixa de produto) |
+| `RoundedBox`, `mat` | caixa arredondada e material padrão |
+Exemplo completo: `src/posts/c20261207.tsx` (brinquedos com IA: varredura numa prateleira 3D, esteira, escudo que some, caixa com lente, presente que abre). O `render.mjs` liga o WebGL sozinho (`swangle` na nuvem, `angle` no Mac; troque com `GL=`). Na nuvem, 6 páginas em 3D levam ~3,5 min.
+
 Regras: o texto de cima fica parado; nada aparece antes da hora (conferir quadros no meio); nunca tom sobre tom; dado real com fonte e ilustração com selo; o vermelho é para achado/risco, não para decorar.
 
 ## Novo carrossel
